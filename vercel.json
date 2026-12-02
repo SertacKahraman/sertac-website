@@ -1,27 +1,45 @@
 {
-    "cleanUrls": true,
-    "trailingSlash": false,
-    "headers": [
-        {
-            "source": "/(.*)",
-            "headers": [
-                {
-                    "key": "X-Content-Type-Options",
-                    "value": "nosniff"
-                },
-                {
-                    "key": "Content-Security-Policy",
-                    "value": "default-src 'self'; script-src 'self' 'sha256-dXX0o+tN+1OHY3aOReS7Gr1c61wPjQDHqKzBKHSeblw=' 'sha256-+/4Go8rIvgJX9nuB63cO890w6TNdCnYMZAEdhqjDtTE='; script-src-attr 'none'; style-src 'self' 'sha256-tgpK2x7WXCYZu80GPl18Tuj2i2QFoiZIpZrPNwxVCWM=' 'sha256-Ik08+hvI3hPaK6LQmPsIpKS07vMVTnVrDsZEMgoh7yE='; style-src-attr 'none'; font-src 'self'; img-src 'self' https: data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
-                },
-                {
-                    "key": "X-Frame-Options",
-                    "value": "DENY"
-                },
-                {
-                    "key": "X-XSS-Protection",
-                    "value": "1; mode=block"
-                }
-            ]
-        }
-    ]
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/about", "destination": "/", "permanent": true },
+    { "source": "/about.html", "destination": "/", "permanent": true },
+    { "source": "/projects.html", "destination": "/projects", "permanent": true },
+    { "source": "/sertac-kahraman-cv-en.pdf", "destination": "/docs/sertac-kahraman-cv-en.pdf", "permanent": true },
+    { "source": "/sertac-kahraman-cv-tr.pdf", "destination": "/docs/sertac-kahraman-cv-tr.pdf", "permanent": true },
+    { "source": "/apple-touch-icon.png", "destination": "/favicons/apple-touch-icon.png", "permanent": true },
+    { "source": "/favicon-16x16.png", "destination": "/favicons/favicon-16x16.png", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/projects", "destination": "/index.html" },
+    { "source": "/projects/:path*", "destination": "/index.html" },
+    { "source": "/contact", "destination": "/index.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains" }
+      ]
+    },
+    {
+      "source": "/(assets|fonts)/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/(images|favicons)/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800" }
+      ]
+    }
+  ]
 }

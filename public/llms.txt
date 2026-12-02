@@ -1,0 +1,16 @@
+# Sertaç Kahraman
+
+> Personal portfolio of Sertaç Kahraman, a Software Developer and Computer Engineering student building end-to-end web and mobile applications with React, React Native, TypeScript, Go, and PostgreSQL.
+
+## Pages
+
+- [Home](https://www.sertackahraman.com/): Overview, bio, experience, live GitHub activity, featured projects, and tech stack.
+- [Projects](https://www.sertackahraman.com/projects): Full catalog of shipped mobile and web applications including VARLIQ, Yerindenal, Özlem Ağda Salonu, Ordu Yaşam Medikal, and Sona.
+- [Contact](https://www.sertackahraman.com/contact): Direct contact form, LinkedIn, and CV links.
+
+## Resume & Profiles
+
+- [CV (English PDF)](https://www.sertackahraman.com/docs/sertac-kahraman-cv-en.pdf): English resume.
+- [CV (Türkçe PDF)](https://www.sertackahraman.com/docs/sertac-kahraman-cv-tr.pdf): Turkish resume.
+- [GitHub](https://github.com/SertacKahraman): Open-source repositories and contributions.
+- [LinkedIn](https://www.linkedin.com/in/serta%C3%A7-kahraman-7b6459294/): Professional profile.

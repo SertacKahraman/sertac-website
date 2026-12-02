@@ -1,0 +1,65 @@
+@import "./custom.css";
+
+/* Dark-only Design System Tokens */
+:root,
+.dark {
+  color-scheme: dark;
+  --base: #0a0a0a;
+  --base-foreground: #ededed;
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --card: #0a0a0a;
+  --card-foreground: #ededed;
+  --popover: #0a0a0a;
+  --popover-foreground: #ededed;
+  --primary: #fafafa;
+  --primary-foreground: #18181b;
+  --muted: #27272a;
+  --muted-foreground: #a1a1aa;
+  --accent: #27272a;
+  --accent-foreground: #fafafa;
+  --border: #27272a;
+  --input: #27272a;
+  --ring: #d4d4d8;
+  --card-soft-bg: rgba(255, 255, 255, 0.025);
+  --dot: rgba(113, 113, 122, 0.4);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: 'Satoshi', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  overflow-x: hidden;
+}
+
+/* Screen divider lines */
+.screen-line-top {
+  border-top: 1px solid var(--border);
+}
+.screen-line-bottom {
+  border-bottom: 1px solid var(--border);
+}
+
+/* Link underline hover effect */
+.link-underline {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.link-underline:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
