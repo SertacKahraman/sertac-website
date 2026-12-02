@@ -158,7 +158,7 @@ export const projects: Project[] = [
             en: 'Live · Open Source',
         },
         bgClass: 'card-bg-portfolio',
-        liveUrl: 'https://www.sertackahraman.com/',
+        liveUrl: 'https://sertackahraman.com/',
         githubUrl: 'https://github.com/SertacKahraman/sertac-website',
         type: 'desktop',
         isAvatar: true,

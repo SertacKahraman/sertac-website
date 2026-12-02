@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.sertackahraman.com/sitemap.xml
+Sitemap: https://sertackahraman.com/sitemap.xml

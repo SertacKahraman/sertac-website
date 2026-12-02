@@ -13,4 +13,4 @@ Bu depo, kişisel portfolyomun, projelerimin ve teknik yetkinliklerimin sergilen
 
 ## 🌐 Canlı Site
 
-[sertackahraman.com](https://www.sertackahraman.com/)
+[sertackahraman.com](https://sertackahraman.com/)

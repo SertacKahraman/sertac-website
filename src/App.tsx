@@ -49,8 +49,8 @@ export const AppContent: React.FC = () => {
         const canonical = document.querySelector('link[rel="canonical"]');
         if (canonical) {
             const url = currentPath === '/'
-                ? 'https://www.sertackahraman.com/'
-                : `https://www.sertackahraman.com${currentPath}`;
+                ? 'https://sertackahraman.com/'
+                : `https://sertackahraman.com${currentPath}`;
             canonical.setAttribute('href', url);
         }
     }, [currentPath, language]);
