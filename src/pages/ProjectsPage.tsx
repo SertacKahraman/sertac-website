@@ -127,7 +127,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({ onNavigate }) => {
                         return (
                             <React.Fragment key={project.id}>
                                 <div className="relative flex flex-col p-4">
-                                    <ProjectCard project={project} />
+                                    <ProjectCard project={project} headingLevel="h2" priority={index === 0} />
                                 </div>
                                 {/* Mobile line divider after each item except last */}
                                 {index < filteredProjects.length - 1 && (

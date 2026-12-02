@@ -14,9 +14,16 @@ const ProjectDetailModal = lazy(() =>
 
 interface ProjectCardProps {
     project: Project;
+    headingLevel?: 'h2' | 'h3';
+    priority?: boolean;
 }
 
-export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
+export const ProjectCard: React.FC<ProjectCardProps> = ({
+    project,
+    headingLevel = 'h3',
+    priority = false,
+}) => {
+    const HeadingTag = headingLevel;
     const { t } = useLanguage();
     const [lightboxOpen, setLightboxOpen] = useState(false);
     const [lightboxIndex, setLightboxIndex] = useState(0);
@@ -64,7 +71,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
                     <div className="desktop-screen-wrapper">
                         <img
                             alt={project.title}
-                            loading="lazy"
+                            loading={priority ? 'eager' : 'lazy'}
+                            fetchPriority={priority ? 'high' : undefined}
                             decoding="async"
                             width={160}
                             height={160}
@@ -79,7 +87,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
                             <img
                                 key={i}
                                 alt={`${project.title} ${i + 1}`}
-                                loading="lazy"
+                                loading={priority ? 'eager' : 'lazy'}
+                                fetchPriority={priority && i === 0 ? 'high' : undefined}
                                 decoding="async"
                                 width={420}
                                 height={909}
@@ -97,7 +106,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
                     <div className="desktop-screen-wrapper">
                         <img
                             alt={project.title}
-                            loading="lazy"
+                            loading={priority ? 'eager' : 'lazy'}
+                            fetchPriority={priority ? 'high' : undefined}
                             decoding="async"
                             width={960}
                             height={540}
@@ -111,7 +121,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
 
             {/* Header: Title & Action Buttons */}
             <div className="flex items-center justify-between gap-3">
-                <h3 className="min-w-0 truncate text-[15px] leading-snug font-semibold">
+                <HeadingTag className="min-w-0 truncate text-[15px] leading-snug font-semibold">
                     <a
                         href={`/projects/${project.id}`}
                         onClick={(e) => {
@@ -123,7 +133,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
                     >
                         {project.title}
                     </a>
-                </h3>
+                </HeadingTag>
 
                 <div
                     className="flex shrink-0 items-center gap-1.5"

@@ -1,15 +1,10 @@
-import React, { useState, useEffect, Suspense, lazy } from 'react';
+import React, { useState, useEffect } from 'react';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { SoundProvider } from './context/SoundContext';
 import { Layout } from './components/layout/Layout';
 import { HomePage } from './pages/HomePage';
-
-const ProjectsPage = lazy(() =>
-    import('./pages/ProjectsPage').then((m) => ({ default: m.ProjectsPage }))
-);
-const ContactPage = lazy(() =>
-    import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
-);
+import { ProjectsPage } from './pages/ProjectsPage';
+import { ContactPage } from './pages/ContactPage';
 
 export const AppContent: React.FC = () => {
     const { language } = useLanguage();
@@ -67,14 +62,9 @@ export const AppContent: React.FC = () => {
 
     return (
         <Layout currentPath={currentPath} onNavigate={navigate}>
-            {currentPath === '/' ? (
-                <HomePage onNavigate={navigate} />
-            ) : (
-                <Suspense fallback={<div style={{ minHeight: '60vh' }} />}>
-                    {currentPath === '/projects' && <ProjectsPage onNavigate={navigate} />}
-                    {currentPath === '/contact' && <ContactPage onNavigate={navigate} />}
-                </Suspense>
-            )}
+            {currentPath === '/projects' && <ProjectsPage onNavigate={navigate} />}
+            {currentPath === '/contact' && <ContactPage onNavigate={navigate} />}
+            {currentPath === '/' && <HomePage onNavigate={navigate} />}
         </Layout>
     );
 };
