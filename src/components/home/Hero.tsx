@@ -3,7 +3,6 @@ import { useLanguage } from '../../context/LanguageContext';
 
 export const Hero: React.FC = () => {
     const { t, roles } = useLanguage();
-    const [useRealPhoto, setUseRealPhoto] = useState(true);
     const [roleIndex, setRoleIndex] = useState(0);
     const [isExiting, setIsExiting] = useState(false);
 
@@ -24,22 +23,13 @@ export const Hero: React.FC = () => {
         };
     }, [roles.length]);
 
-    const toggleAvatar = () => {
-        setUseRealPhoto((prev) => !prev);
-    };
-
     return (
         <div>
             {/* Header section with photo, name, and role */}
             <header className="flex w-full items-start">
                 <div className="p-3 sm:p-4">
                     <div className="flex w-fit flex-col items-center gap-2">
-                        <button
-                            type="button"
-                            onClick={toggleAvatar}
-                            className="border-border w-fit rounded-[8px] border p-[2.7px] dark:border-neutral-700 cursor-pointer"
-                            title="Fotoğrafı Değiştir / Toggle Avatar"
-                        >
+                        <div className="border-border w-fit rounded-[8px] border p-[2.7px] dark:border-neutral-700">
                             <div className="border-border relative box-border size-14 overflow-hidden rounded-[7px] border bg-neutral-200 p-0.5 select-none sm:size-20 md:size-21 dark:bg-neutral-800">
                                 <img
                                     alt="Sertaç Kahraman - Full Stack Developer"
@@ -47,12 +37,12 @@ export const Hero: React.FC = () => {
                                     height="84"
                                     fetchPriority="high"
                                     decoding="async"
-                                    className="box-border size-full scale-110 rounded-[5px] object-cover transition-opacity duration-300"
+                                    className="box-border size-full scale-110 rounded-[5px] object-cover"
                                     style={{ color: 'transparent' }}
-                                    src={useRealPhoto ? '/images/profile/sertac_photo.webp' : '/images/profile/sertacresim.webp'}
+                                    src="/images/profile/sertac_photo.webp"
                                 />
                             </div>
-                        </button>
+                        </div>
                     </div>
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col gap-0 py-3 pr-2 sm:pt-4">

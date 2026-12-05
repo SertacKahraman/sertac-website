@@ -162,7 +162,7 @@ export const projects: Project[] = [
         githubUrl: 'https://github.com/SertacKahraman/sertac-website',
         type: 'desktop',
         isAvatar: true,
-        images: ['/images/profile/sertacresim.webp'],
+        images: ['/images/profile/sertac_photo.webp'],
         tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'i18n'],
     },
 ];
